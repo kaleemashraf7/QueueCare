@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Manager dashboard | QueueCare</title>
+  <meta name="description" content="QueueCare manager dashboard: hospital overview, emergency reviews, appointments, doctors, departments and patients.">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="robots" content="noindex">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Same design system as every other page (section 9 = Dashboard, 10 = Doctor, 11 = Manager) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dash-body" data-page="admin">
+
+  <!-- Icons used on this page. Each one is drawn once here and reused with <use href="#i-…">. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M13 6v2M13 11v2M13 16v2"/></symbol>
+      <symbol id="i-siren" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14v-3H5zM12 3v1M4.2 6.2l.7.7M19.8 6.2l-.7.7M2 12h1M21 12h1"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 9M18 14.5a7 7 0 0 1 4 6.5"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M9 7h1M14 7h1M9 11h1M14 11h1"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></symbol>
+      <symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Background glow (reused from the homepage hero) -->
+  <div class="dash-bg" aria-hidden="true">
+    <div class="hero__glow"></div>
+  </div>
+
+  <!-- 1. Shown first, while we check who is logged in -->
+  <div id="boot" class="dash-boot" role="status" aria-live="polite">
+    <span class="dash-boot__mark" aria-hidden="true"><svg><use href="#i-cross"/></svg></span>
+    <p id="boot-text">Checking your session…</p>
+  </div>
+
+  <!-- 2. Shown instead of the dashboard if the account can't use it -->
+  <div id="blocked" class="dash-blocked" hidden>
+    <div class="auth-card dash-blocked__card">
+      <div class="auth-done__icon auth-done__icon--warn" aria-hidden="true"><svg><use href="#i-alert"/></svg></div>
+      <h1 class="auth-done__title" id="blocked-title" tabindex="-1">This area is for managers</h1>
+      <p class="auth-done__text" id="blocked-text">Your account doesn't have access to the manager dashboard.</p>
+      <div class="auth-done__actions">
+        <a href="../index.html" class="btn btn--ghost btn--lg">Go to homepage</a>
+        <button type="button" class="btn btn--primary btn--lg" id="blocked-action">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. The dashboard itself (hidden until the session and manager role are confirmed) -->
+  <div id="app" class="dash" hidden>
+
+    <!-- Sidebar (desktop and tablet) -->
+    <aside class="dash-side" aria-label="Main">
+      <a href="../index.html" class="brand dash-side__brand" aria-label="QueueCare home">
+        <span class="brand__mark" aria-hidden="true"><svg><use href="#i-cross"/></svg></span>
+        <span class="brand__name">Queue<span>Care</span></span>
+      </a>
+
+      <p class="dash-side__label">Manager</p>
+      <nav class="dash-nav">
+        <a href="#overview" class="dash-nav__link" data-nav="overview"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>Overview</span></a>
+        <a href="#emergencies" class="dash-nav__link" data-nav="emergencies">
+          <svg aria-hidden="true"><use href="#i-siren"/></svg><span>Emergencies</span>
+          <span class="dash-count dash-count--amber" data-pending-count hidden>0</span>
+        </a>
+        <a href="#appointments" class="dash-nav__link" data-nav="appointments"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Appointments</span></a>
+        <a href="#doctors" class="dash-nav__link" data-nav="doctors"><svg aria-hidden="true"><use href="#i-stethoscope"/></svg><span>Doctors</span></a>
+        <a href="#departments" class="dash-nav__link" data-nav="departments"><svg aria-hidden="true"><use href="#i-building"/></svg><span>Departments</span></a>
+        <a href="#patients" class="dash-nav__link" data-nav="patients"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Patients</span></a>
+      </nav>
+
+      <div class="dash-user">
+        <span class="dash-avatar" data-initials aria-hidden="true">–</span>
+        <div class="dash-user__text">
+          <p class="dash-user__name" data-full-name>—</p>
+          <p class="dash-user__role mgr-role">Manager</p>
+        </div>
+        <button type="button" class="dash-icon-btn" data-sign-out aria-label="Sign out" title="Sign out">
+          <svg aria-hidden="true"><use href="#i-logout"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <!-- Top bar -->
+      <header class="dash-top">
+        <a href="../index.html" class="brand dash-top__brand" aria-label="QueueCare home">
+          <span class="brand__mark" aria-hidden="true"><svg><use href="#i-cross"/></svg></span>
+          <span class="brand__name">Queue<span>Care</span></span>
+        </a>
+        <div class="dash-top__title">
+          <p class="dash-top__eyebrow" id="today-label">Today</p>
+          <h1 class="dash-top__heading" id="view-heading">Overview</h1>
+        </div>
+        <div class="dash-top__actions">
+          <button type="button" class="dash-icon-btn" id="refresh-btn" aria-label="Refresh" title="Refresh">
+            <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+          </button>
+          <button type="button" class="btn btn--ghost dash-top__signout" data-sign-out>
+            <svg aria-hidden="true"><use href="#i-logout"/></svg><span>Sign out</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="main">
+
+        <!-- ============ Overview ============ -->
+        <section class="dash-view" id="view-overview" data-view="overview" aria-labelledby="welcome-title">
+          <div class="dash-welcome mgr-welcome">
+            <div class="dash-welcome__text">
+              <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span id="greeting">Welcome</span></span>
+              <h2 class="dash-welcome__title" id="welcome-title" tabindex="-1">Hello, <span data-first-name>Manager</span></h2>
+              <p class="dash-welcome__lead" id="overview-summary">Loading today's hospital overview…</p>
+            </div>
+            <div class="dash-welcome__actions">
+              <a href="#emergencies" class="btn btn--primary btn--lg">Review emergencies <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a href="#appointments" class="btn btn--ghost btn--lg">Today's appointments</a>
+            </div>
+          </div>
+
+          <div class="stats mgr-stats" id="stats" aria-label="Hospital summary">
+            <article class="stat" data-stat="today">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-ticket"/></svg></span>
+              <p class="stat__label">Bookings today</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat stat--teal" data-stat="waiting">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>
+              <p class="stat__label">Waiting now</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat stat--violet" data-stat="in_progress">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-stethoscope"/></svg></span>
+              <p class="stat__label">With a doctor</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat stat--green" data-stat="completed">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+              <p class="stat__label">Completed today</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat stat--amber" data-stat="pending">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-siren"/></svg></span>
+              <p class="stat__label">Pending emergencies</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat stat--teal" data-stat="doctors">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-stethoscope"/></svg></span>
+              <p class="stat__label">Doctors available</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat" data-stat="departments">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-building"/></svg></span>
+              <p class="stat__label">Departments</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat stat--violet" data-stat="patients">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-users"/></svg></span>
+              <p class="stat__label">Registered patients</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+          </div>
+
+          <div class="dash-grid">
+            <article class="panel">
+              <div class="panel__head">
+                <h3 class="panel__title">Pending emergency requests</h3>
+                <a href="#emergencies" class="panel__link">See all</a>
+              </div>
+              <div id="overview-requests" class="panel__body list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel__head">
+                <h3 class="panel__title">Bookings, next 7 days</h3>
+                <a href="#appointments" class="panel__link">Appointments</a>
+              </div>
+              <div id="week-chart" class="panel__body"></div>
+            </article>
+          </div>
+
+          <article class="panel mgr-panel-wide">
+            <div class="panel__head">
+              <h3 class="panel__title">Doctors today</h3>
+              <a href="#doctors" class="panel__link">Manage doctors</a>
+            </div>
+            <div id="overview-doctors" class="panel__body"></div>
+          </article>
+        </section>
+
+        <!-- ============ Emergencies ============ -->
+        <section class="dash-view" id="view-emergencies" data-view="emergencies" aria-labelledby="emergencies-title" hidden>
+          <div class="view-head">
+            <div>
+              <h2 class="view-head__title" id="emergencies-title" tabindex="-1">Emergency requests</h2>
+              <p class="view-head__lead">Doctors send these for patients who need to be seen first. Approving gives the token emergency priority and notifies the patient. Rejecting notifies the patient too.</p>
+            </div>
+            <div class="mgr-head-side">
+              <p class="updated" data-updated aria-live="polite"></p>
+              <div class="segmented" role="group" aria-label="Filter requests">
+                <button type="button" class="segmented__btn" data-req-filter="pending" aria-pressed="true">Pending</button>
+                <button type="button" class="segmented__btn" data-req-filter="reviewed" aria-pressed="false">Reviewed</button>
+                <button type="button" class="segmented__btn" data-req-filter="all" aria-pressed="false">All</button>
+              </div>
+            </div>
+          </div>
+          <div id="request-list" class="list"></div>
+        </section>
+
+        <!-- ============ Appointments ============ -->
+        <section class="dash-view" id="view-appointments" data-view="appointments" aria-labelledby="appointments-title" hidden>
+          <div class="view-head">
+            <div>
+              <h2 class="view-head__title" id="appointments-title" tabindex="-1">Appointments</h2>
+              <p class="view-head__lead">Every booking for one day, across all doctors. You can cancel bookings that are still waiting; the patient is notified automatically. Doctors run their own queues.</p>
+            </div>
+            <p class="updated" data-updated aria-live="polite"></p>
+          </div>
+
+          <div class="mgr-toolbar" role="group" aria-label="Filter appointments">
+            <div class="mgr-daypick">
+              <button type="button" class="dash-icon-btn" id="day-prev" aria-label="Previous day" title="Previous day"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+              <label class="sr-only" for="day-input">Date</label>
+              <input type="date" class="mgr-input mgr-input--date" id="day-input">
+              <button type="button" class="dash-icon-btn" id="day-next" aria-label="Next day" title="Next day"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+              <button type="button" class="btn btn--ghost btn--sm" id="day-today">Today</button>
+            </div>
+            <label class="sr-only" for="appt-doctor">Doctor</label>
+            <select class="mgr-input" id="appt-doctor"><option value="">All doctors</option></select>
+            <label class="sr-only" for="appt-status">Status</label>
+            <select class="mgr-input" id="appt-status">
+              <option value="">All statuses</option>
+              <option value="active">Waiting or with doctor</option>
+              <option value="waiting">Waiting</option>
+              <option value="in_progress">With doctor</option>
+              <option value="completed">Completed</option>
+              <option value="skipped">Skipped</option>
+              <option value="no_show">No-show</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <div class="mgr-search">
+              <svg aria-hidden="true"><use href="#i-search"/></svg>
+              <label class="sr-only" for="appt-search">Search patient or token</label>
+              <input type="search" class="mgr-input" id="appt-search" placeholder="Search patient or token" autocomplete="off">
+            </div>
+          </div>
+          <p class="mgr-summary" id="appt-summary" aria-live="polite"></p>
+          <div id="appt-list" class="list"></div>
+        </section>
+
+        <!-- ============ Doctors ============ -->
+        <section class="dash-view" id="view-doctors" data-view="doctors" aria-labelledby="doctors-title" hidden>
+          <div class="view-head">
+            <div>
+              <h2 class="view-head__title" id="doctors-title" tabindex="-1">Doctors</h2>
+              <p class="view-head__lead">To add a doctor, ask them to register on the website first, then use Add doctor with their email. Switch a doctor to unavailable when they're away: patients can't book them and their queue buttons turn off.</p>
+            </div>
+            <div class="mgr-head-actions">
+              <label class="sr-only" for="doctor-dept-filter">Department</label>
+              <select class="mgr-input" id="doctor-dept-filter"><option value="">All departments</option></select>
+              <button type="button" class="btn btn--primary" id="add-doctor-btn" data-needs-tools><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Add doctor</span></button>
+            </div>
+          </div>
+          <div class="doc-banner mgr-tools-banner" data-tools-banner hidden role="note">
+            <svg aria-hidden="true"><use href="#i-shield"/></svg>
+            <div>
+              <p class="doc-banner__title">Management actions are off</p>
+              <p class="doc-banner__text">Adding doctors, editing, password-reset emails and the availability switch need the Stage 6 SQL update. Run <code>sql/stage6_manager_tools.sql</code> in the Supabase SQL editor (see TESTING.md), then refresh.</p>
+            </div>
+          </div>
+          <div id="doctor-list" class="mgr-cards"></div>
+        </section>
+
+        <!-- ============ Departments ============ -->
+        <section class="dash-view" id="view-departments" data-view="departments" aria-labelledby="departments-title" hidden>
+          <div class="view-head">
+            <div>
+              <h2 class="view-head__title" id="departments-title" tabindex="-1">Departments</h2>
+              <p class="view-head__lead">Patients choose a department first when they book. A department can only be deleted when no doctors are in it.</p>
+            </div>
+            <div class="mgr-head-actions">
+              <button type="button" class="btn btn--primary" id="add-dept-btn" data-needs-tools><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Add department</span></button>
+            </div>
+          </div>
+          <div class="doc-banner mgr-tools-banner" data-tools-banner hidden role="note">
+            <svg aria-hidden="true"><use href="#i-shield"/></svg>
+            <div>
+              <p class="doc-banner__title">Management actions are off</p>
+              <p class="doc-banner__text">Adding, editing and deleting departments need the Stage 6 SQL update. Run <code>sql/stage6_manager_tools.sql</code> in the Supabase SQL editor (see TESTING.md), then refresh.</p>
+            </div>
+          </div>
+          <div id="dept-list" class="mgr-cards"></div>
+        </section>
+
+        <!-- ============ Patients ============ -->
+        <section class="dash-view" id="view-patients" data-view="patients" aria-labelledby="patients-title" hidden>
+          <div class="view-head">
+            <div>
+              <h2 class="view-head__title" id="patients-title" tabindex="-1">Patients</h2>
+              <p class="view-head__lead">Everyone who registered as a patient. Open a patient to see their bookings, cancel a waiting one, or fix their contact details.</p>
+            </div>
+            <div class="mgr-search mgr-search--head">
+              <svg aria-hidden="true"><use href="#i-search"/></svg>
+              <label class="sr-only" for="patient-search">Search patients</label>
+              <input type="search" class="mgr-input" id="patient-search" placeholder="Search name or phone" autocomplete="off">
+            </div>
+          </div>
+          <p class="mgr-summary" id="patient-summary" aria-live="polite"></p>
+          <div id="patient-list" class="list"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom tab bar (phones) -->
+    <nav class="dash-tabbar" aria-label="Main">
+      <a href="#overview" class="dash-tab" data-nav="overview"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>Home</span></a>
+      <a href="#emergencies" class="dash-tab" data-nav="emergencies">
+        <svg aria-hidden="true"><use href="#i-siren"/></svg><span>Urgent</span>
+        <span class="dash-count dash-count--tab dash-count--amber" data-pending-count hidden>0</span>
+      </a>
+      <a href="#appointments" class="dash-tab" data-nav="appointments"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Bookings</span></a>
+      <a href="#doctors" class="dash-tab" data-nav="doctors"><svg aria-hidden="true"><use href="#i-stethoscope"/></svg><span>Doctors</span></a>
+      <a href="#departments" class="dash-tab" data-nav="departments"><svg aria-hidden="true"><use href="#i-building"/></svg><span>Depts</span></a>
+      <a href="#patients" class="dash-tab" data-nav="patients"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Patients</span></a>
+    </nav>
+  </div>
+
+  <!-- "Are you sure?" box (cancel booking, delete department, mark unavailable) -->
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog__inner">
+      <div class="dialog__icon dialog__icon--warn" aria-hidden="true"><svg><use href="#i-alert"/></svg></div>
+      <h2 class="dialog__title" id="confirm-title">Are you sure?</h2>
+      <p class="dialog__text" id="confirm-text">This can't be undone.</p>
+      <div class="dialog__actions">
+        <button type="submit" value="keep" class="btn btn--ghost">Go back</button>
+        <button type="submit" value="confirm" class="btn btn--danger" id="confirm-ok">Yes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Approve / reject an emergency request -->
+  <dialog id="review-dialog" class="dialog dialog--form" aria-labelledby="review-title">
+    <form id="review-form" class="dialog__inner" novalidate>
+      <div class="dialog__icon" id="review-icon" aria-hidden="true"><svg><use href="#i-siren"/></svg></div>
+      <h2 class="dialog__title" id="review-title">Review request</h2>
+      <p class="dialog__text" id="review-text"></p>
+
+      <div class="field mgr-form" id="note-field">
+        <label class="field__label" for="note-input">Note <span class="field__optional">(optional, the doctor sees it)</span></label>
+        <textarea class="field__input field__textarea" id="note-input" rows="3" maxlength="500"
+                  placeholder="For example: Approved, please see this patient next."
+                  aria-describedby="note-count note-error"></textarea>
+        <div class="doc-reason__foot">
+          <p class="hint-text">Up to 500 characters.</p>
+          <p class="doc-reason__count" id="note-count" aria-live="polite">0 / 500</p>
+        </div>
+        <p class="field__error" id="note-error" role="alert"></p>
+      </div>
+
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn--primary" id="review-submit">
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__label">Approve</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add (promote) or edit a doctor -->
+  <dialog id="doctor-dialog" class="dialog dialog--form" aria-labelledby="doctor-dialog-title">
+    <form id="doctor-form" class="dialog__inner" novalidate>
+      <div class="dialog__icon mgr-dialog-icon" aria-hidden="true"><svg><use href="#i-stethoscope"/></svg></div>
+      <h2 class="dialog__title" id="doctor-dialog-title">Add a doctor</h2>
+      <p class="dialog__text" id="doctor-dialog-text"></p>
+
+      <div class="mgr-form">
+        <div class="field" id="doctor-name-field" data-for="edit">
+          <label class="field__label" for="doctor-name">Full name</label>
+          <input type="text" class="field__input mgr-plain" id="doctor-name" maxlength="80" autocomplete="off" placeholder="Dr. Sara Ahmed" aria-describedby="doctor-name-error">
+          <p class="field__error" id="doctor-name-error" role="alert"></p>
+        </div>
+        <div class="field" id="doctor-email-field" data-for="add">
+          <label class="field__label" for="doctor-email">Email the doctor registered with</label>
+          <input type="email" class="field__input mgr-plain" id="doctor-email" autocomplete="off" placeholder="doctor@example.com" aria-describedby="doctor-email-help doctor-email-error">
+          <p class="hint-text" id="doctor-email-help">They must sign up on the Register page first.</p>
+          <p class="field__error" id="doctor-email-error" role="alert"></p>
+        </div>
+        <div class="field" id="doctor-phone-field" data-for="edit">
+          <label class="field__label" for="doctor-phone">Phone <span class="field__optional">(optional)</span></label>
+          <input type="tel" class="field__input mgr-plain" id="doctor-phone" maxlength="20" autocomplete="off" placeholder="0300 1234567" aria-describedby="doctor-phone-error">
+          <p class="field__error" id="doctor-phone-error" role="alert"></p>
+        </div>
+        <div class="field" id="doctor-dept-field" data-for="add edit">
+          <label class="field__label" for="doctor-dept">Department</label>
+          <select class="field__input mgr-plain" id="doctor-dept" aria-describedby="doctor-dept-error"></select>
+          <p class="field__error" id="doctor-dept-error" role="alert"></p>
+        </div>
+        <div class="mgr-form__row">
+          <div class="field" id="doctor-prefix-field" data-for="add">
+            <label class="field__label" for="doctor-prefix">Token code</label>
+            <input type="text" class="field__input mgr-plain mgr-upper" id="doctor-prefix" maxlength="6" autocomplete="off" placeholder="ENT" aria-describedby="doctor-prefix-help doctor-prefix-error">
+            <p class="hint-text" id="doctor-prefix-help">1–6 letters or digits, like ENT-001.</p>
+            <p class="field__error" id="doctor-prefix-error" role="alert"></p>
+          </div>
+          <div class="field" id="doctor-minutes-field" data-for="add edit">
+            <label class="field__label" for="doctor-minutes">Minutes per patient</label>
+            <input type="number" class="field__input mgr-plain" id="doctor-minutes" min="1" max="120" step="1" value="10" inputmode="numeric" aria-describedby="doctor-minutes-error">
+            <p class="field__error" id="doctor-minutes-error" role="alert"></p>
+          </div>
+        </div>
+        <p class="field__error mgr-form-error" id="doctor-form-error" role="alert"></p>
+      </div>
+
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn--primary" id="doctor-submit">
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__label">Make doctor</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add or edit a department -->
+  <dialog id="dept-dialog" class="dialog dialog--form" aria-labelledby="dept-dialog-title">
+    <form id="dept-form" class="dialog__inner" novalidate>
+      <div class="dialog__icon mgr-dialog-icon" aria-hidden="true"><svg><use href="#i-building"/></svg></div>
+      <h2 class="dialog__title" id="dept-dialog-title">Add a department</h2>
+
+      <div class="mgr-form">
+        <div class="field" id="dept-name-field">
+          <label class="field__label" for="dept-name">Name</label>
+          <input type="text" class="field__input mgr-plain" id="dept-name" maxlength="80" autocomplete="off" placeholder="Cardiology" aria-describedby="dept-name-error">
+          <p class="field__error" id="dept-name-error" role="alert"></p>
+        </div>
+        <div class="field" id="dept-desc-field">
+          <label class="field__label" for="dept-desc">Description <span class="field__optional">(optional)</span></label>
+          <textarea class="field__input field__textarea mgr-plain" id="dept-desc" rows="3" maxlength="300" placeholder="Heart and blood vessel care." aria-describedby="dept-desc-error"></textarea>
+          <p class="field__error" id="dept-desc-error" role="alert"></p>
+        </div>
+        <p class="field__error mgr-form-error" id="dept-form-error" role="alert"></p>
+      </div>
+
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn--primary" id="dept-submit">
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__label">Save</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- One patient: details, edit form and booking history -->
+  <dialog id="patient-dialog" class="dialog dialog--wide" aria-labelledby="patient-dialog-title">
+    <div class="dialog__inner mgr-patient">
+      <button type="button" class="dash-icon-btn mgr-patient__close" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div class="mgr-patient__head">
+        <span class="dash-avatar mgr-avatar--lg" id="patient-initials" aria-hidden="true">–</span>
+        <div class="mgr-patient__who">
+          <h2 class="dialog__title" id="patient-dialog-title">Patient</h2>
+          <p class="mgr-patient__meta" id="patient-meta"></p>
+        </div>
+      </div>
+
+      <form id="patient-form" class="mgr-form mgr-patient__form" novalidate hidden>
+        <div class="mgr-form__row">
+          <div class="field" id="patient-name-field">
+            <label class="field__label" for="patient-name">Full name</label>
+            <input type="text" class="field__input mgr-plain" id="patient-name" maxlength="80" autocomplete="off" aria-describedby="patient-name-error">
+            <p class="field__error" id="patient-name-error" role="alert"></p>
+          </div>
+          <div class="field" id="patient-phone-field">
+            <label class="field__label" for="patient-phone">Phone <span class="field__optional">(optional)</span></label>
+            <input type="tel" class="field__input mgr-plain" id="patient-phone" maxlength="20" autocomplete="off" aria-describedby="patient-phone-error">
+            <p class="field__error" id="patient-phone-error" role="alert"></p>
+          </div>
+        </div>
+        <p class="field__error mgr-form-error" id="patient-form-error" role="alert"></p>
+        <div class="mgr-patient__form-actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="patient-edit-cancel">Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm" id="patient-save">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <span class="btn__label">Save details</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="mgr-patient__bar">
+        <h3 class="panel__title">Bookings</h3>
+        <button type="button" class="btn btn--ghost btn--sm" id="patient-edit-btn" data-needs-tools><svg aria-hidden="true"><use href="#i-edit"/></svg><span>Edit details</span></button>
+      </div>
+      <div id="patient-history" class="list mgr-patient__history"></div>
+    </div>
+  </dialog>
+
+  <!-- Small pop-up messages appear here -->
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript><p class="dash-noscript">QueueCare needs JavaScript turned on to show your dashboard.</p></noscript>
+
+  <!-- Dashboard logic -->
+  <script type="module" src="../js/admin.js"></script>
+
+  <!-- Backup: if admin.js can't load at all (for example no internet), say so instead of spinning forever -->
+  <script>
+    setTimeout(function () {
+      if (!window.__queuecareAdminReady) {
+        var t = document.getElementById("boot-text");
+        if (t) t.textContent = "The dashboard couldn't load. Check your internet connection and refresh the page.";
+        document.getElementById("boot").classList.add("is-error");
+      }
+    }, 12000);
+  </script>
+</body>
+</html>

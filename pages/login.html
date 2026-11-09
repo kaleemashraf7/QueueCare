@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in | QueueCare</title>
+  <meta name="description" content="Log in to QueueCare to check your queue position and appointments.">
+  <meta name="theme-color" content="#0b1120">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Same design system as the homepage (one folder up, then css/) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="auth-body" data-page="login">
+
+  <!-- Soft animated background, reused from the homepage hero -->
+  <div class="auth-bg" aria-hidden="true">
+    <div class="hero__glow"></div>
+    <div class="hero__grid"></div>
+  </div>
+
+  <header class="container auth-top">
+    <a href="../index.html" class="brand" aria-label="QueueCare home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand__name">Queue<span>Care</span></span>
+    </a>
+    <a href="../index.html" class="auth-back">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to home
+    </a>
+  </header>
+
+  <main class="container auth-main">
+
+    <!-- Left side: welcome message (hidden on small screens) -->
+    <section class="auth-aside">
+      <span class="eyebrow reveal" style="--d:0">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Live hospital queues
+      </span>
+      <p class="auth-aside__title reveal" style="--d:1">
+        Your place in line,
+        <span class="text-gradient">wherever you are.</span>
+      </p>
+      <p class="auth-aside__lead reveal" style="--d:2">
+        Log in to see your token, your live position and your next appointment.
+      </p>
+      <ul class="auth-points reveal" style="--d:3">
+        <li>Track your queue position in real time</li>
+        <li>Get notified when it's almost your turn</li>
+        <li>Your details are kept private and secure</li>
+      </ul>
+
+      <div class="auth-preview reveal" style="--d:4" aria-hidden="true">
+        <div class="queue-card">
+          <div class="queue-card__head">
+            <div>
+              <p class="queue-card__label">General OPD · Room 1</p>
+              <p class="queue-card__title">Your token</p>
+            </div>
+            <span class="badge badge--live"><span class="pulse-dot"></span>Live</span>
+          </div>
+          <div class="queue-card__now">
+            <span class="token token--big">B-017</span>
+            <div class="queue-card__meta">
+              <span>People ahead</span>
+              <strong>3</strong>
+            </div>
+          </div>
+          <div class="queue-card__bar"><span></span></div>
+          <p class="queue-card__foot">Sample preview</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right side: the login card -->
+    <section class="auth-card reveal" style="--d:1" aria-labelledby="auth-title">
+
+      <!-- View 1: the form -->
+      <div id="form-view">
+        <h1 class="auth-card__title" id="auth-title" tabindex="-1" data-focus>Welcome back</h1>
+        <p class="auth-card__lead">Log in to your QueueCare account.</p>
+
+        <!-- Messages from js/auth.js appear here -->
+        <div id="auth-alert" class="auth-alert" role="alert" hidden></div>
+
+        <!-- novalidate: js/auth.js shows its own friendlier messages -->
+        <form id="auth-form" class="auth-form" method="post" novalidate>
+
+          <div class="field">
+            <label class="field__label" for="email">Email address</label>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <input class="field__input" id="email" name="email" type="email"
+                     autocomplete="email" inputmode="email" placeholder="you@example.com"
+                     data-rule="email" aria-describedby="email-error" required>
+            </div>
+            <p class="field__error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="password">Password</label>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input class="field__input field__input--password" id="password" name="password" type="password"
+                     autocomplete="current-password" placeholder="Your password"
+                     data-rule="password" aria-describedby="password-error" required>
+              <button type="button" class="field__toggle" data-toggle-password="password"
+                      aria-label="Show password" aria-pressed="false">
+                <svg class="icon-show" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+                <svg class="icon-hide" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="field__error" id="password-error" aria-live="polite"></p>
+          </div>
+
+          <!-- Starts disabled; js/auth.js enables it once Supabase is ready -->
+          <button type="submit" id="auth-submit" class="btn btn--primary btn--lg btn--block"
+                  data-label="Log in" disabled>
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <span class="btn__label">Loading…</span>
+          </button>
+        </form>
+
+        <!-- Resend confirmation email (logic in js/auth.js, styles in css/style.css section 12).
+             The small link opens the box. The box also opens by itself when a login
+             fails because the email isn't confirmed yet. -->
+        <p class="auth-resend-ask" id="resend-ask">
+          Didn't get the confirmation email?
+          <button type="button" class="auth-resend__link" id="resend-open"
+                  aria-controls="resend-box" aria-expanded="false">Resend it</button>
+        </p>
+
+        <div id="resend-box" class="auth-resend" hidden>
+          <p class="auth-resend__title">Resend confirmation email</p>
+          <p class="auth-resend__text">
+            We'll send a new confirmation link to the email address you typed above.
+            This doesn't create a new account.
+          </p>
+          <!-- Starts disabled; js/auth.js enables it once Supabase is ready -->
+          <button type="button" id="resend-btn" class="btn btn--ghost btn--block"
+                  data-label="Resend confirmation email" disabled>
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <span class="btn__label">Resend confirmation email</span>
+          </button>
+          <!-- Success or error message for the resend button -->
+          <div id="resend-msg" class="auth-alert" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <p class="auth-switch">New to QueueCare? <a href="./register.html">Create an account</a></p>
+      </div>
+
+      <!-- View 2: signed in (filled in by js/auth.js) -->
+      <div id="done-view" class="auth-done" hidden>
+        <div class="auth-done__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 class="auth-done__title" id="done-title" tabindex="-1" data-focus>Welcome back</h2>
+        <p class="auth-done__text">You're signed in to QueueCare.</p>
+
+        <dl class="auth-profile">
+          <div><dt>Name</dt><dd id="done-name">—</dd></div>
+          <div><dt>Email</dt><dd id="done-email">—</dd></div>
+          <div><dt>Role</dt><dd><span class="chip chip--teal role-chip" id="done-role">—</span></dd></div>
+        </dl>
+
+        <p id="done-note" class="auth-note" role="status" hidden></p>
+
+        <div class="auth-done__actions">
+          <a href="../index.html" class="btn btn--primary btn--lg">Go to homepage</a>
+          <button type="button" id="sign-out" class="btn btn--ghost btn--lg">Sign out</button>
+        </div>
+        <p class="auth-hint">Your personal dashboard is coming in the next update.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container auth-foot">
+    © QueueCare · Smarter hospital queues
+  </footer>
+
+  <!-- Login and validation logic -->
+  <script type="module" src="../js/auth.js"></script>
+
+  <!-- Backup: if js/auth.js can't load (wrong path, no internet), say so instead of leaving a dead form -->
+  <script>
+    setTimeout(function () {
+      if (window.__queuecareAuthReady) return;
+      var box = document.getElementById("auth-alert");
+      box.textContent = "The login script didn't load. Check your internet connection, and that js/auth.js and js/supabaseClient.js are in place.";
+      box.dataset.type = "error";
+      box.hidden = false;
+    }, 10000);
+  </script>
+</body>
+</html>

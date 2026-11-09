@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QueueCare | Smarter Hospital Queues</title>
+  <meta name="description" content="QueueCare is a hospital queue management system: book a token, track your place live, and get notified when it's your turn.">
+  <meta name="theme-color" content="#0b1120">
+
+  <!-- Fonts (free Google Fonts, no key needed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Our design system: every page will share this one file -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand" aria-label="QueueCare home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand__name">Queue<span>Care</span></span>
+      </a>
+
+      <!-- Mobile menu: this hidden checkbox opens/closes the menu with pure CSS (no JS needed) -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
+
+      <nav class="nav" aria-label="Main">
+        <a href="#how-it-works" class="nav__link">How it works</a>
+        <a href="#features" class="nav__link">Features</a>
+        <a href="#system-status" class="nav__link">Status</a>
+        <div class="nav__actions">
+          <!-- These pages are built in Stage 3 (login/register) -->
+          <a href="./pages/login.html" class="btn btn--ghost">Login</a>
+          <a href="./pages/register.html" class="btn btn--primary">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="eyebrow reveal" style="--d:0">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Hospital queue management, made calm
+          </span>
+
+          <h1 class="hero__title reveal" style="--d:1">
+            No more crowded<br>waiting rooms.
+            <span class="text-gradient">Your turn, right on time.</span>
+          </h1>
+
+          <p class="hero__lead reveal" style="--d:2">
+            QueueCare lets patients book a token online, track their place in the queue live,
+            and get notified when the doctor is ready. Hospitals get a clear, real-time view of
+            every department.
+          </p>
+
+          <div class="hero__cta reveal" style="--d:3">
+            <a href="./pages/register.html" class="btn btn--primary btn--lg">
+              Get Started
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="./pages/login.html" class="btn btn--ghost btn--lg">Login</a>
+          </div>
+
+          <ul class="hero__points reveal" style="--d:4">
+            <li>Live queue tracking</li>
+            <li>Instant notifications</li>
+            <li>Emergency priority</li>
+          </ul>
+        </div>
+
+        <!-- Decorative preview of a queue board (sample data, not from the database) -->
+        <div class="hero__visual reveal" style="--d:2" aria-label="Example of a QueueCare live queue board">
+          <div class="queue-card">
+            <div class="queue-card__head">
+              <div>
+                <p class="queue-card__label">Cardiology · Room 3</p>
+                <p class="queue-card__title">Now serving</p>
+              </div>
+              <span class="badge badge--live"><span class="pulse-dot"></span>Live</span>
+            </div>
+
+            <div class="queue-card__now">
+              <span class="token token--big">A-042</span>
+              <div class="queue-card__meta">
+                <span>Avg. wait</span>
+                <strong>12 min</strong>
+              </div>
+            </div>
+
+            <ol class="queue-list">
+              <li><span class="token">A-043</span><span class="queue-list__who">Next up</span><span class="chip chip--teal">Ready</span></li>
+              <li><span class="token">A-044</span><span class="queue-list__who">~8 min</span><span class="chip">Waiting</span></li>
+              <li><span class="token">A-045</span><span class="queue-list__who">~15 min</span><span class="chip">Waiting</span></li>
+            </ol>
+
+            <div class="queue-card__bar"><span></span></div>
+            <p class="queue-card__foot">Sample preview</p>
+          </div>
+
+          <div class="float-card float-card--notify">
+            <span class="float-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9Zm4.3 13a2 2 0 0 0 3.4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <strong>You're next!</strong>
+              <span>Please head to Room 3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section__head reveal-scroll">
+          <span class="eyebrow">How it works</span>
+          <h2 class="section__title">From booking to consultation in four simple steps</h2>
+          <p class="section__lead">No paper tokens, no guessing. Everyone knows exactly where they stand.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step card reveal-scroll">
+            <span class="step__num">01</span>
+            <h3>Create your account</h3>
+            <p>Sign up in seconds as a patient. Your details are stored securely.</p>
+          </li>
+          <li class="step card reveal-scroll">
+            <span class="step__num">02</span>
+            <h3>Choose a department</h3>
+            <p>Pick the department and doctor you need, then book your appointment.</p>
+          </li>
+          <li class="step card reveal-scroll">
+            <span class="step__num">03</span>
+            <h3>Get your queue token</h3>
+            <p>Receive a token and watch your position update live as the queue moves.</p>
+          </li>
+          <li class="step card reveal-scroll">
+            <span class="step__num">04</span>
+            <h3>Get notified, walk in</h3>
+            <p>We alert you when it's almost your turn, so you only arrive when needed.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section section--alt" id="features">
+      <div class="container">
+        <div class="section__head reveal-scroll">
+          <span class="eyebrow">Features</span>
+          <h2 class="section__title">Everything a modern hospital queue needs</h2>
+          <p class="section__lead">Built for patients, doctors and administrators, all in one place.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature card reveal-scroll">
+            <span class="feature__icon icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3-8 4 16 3-8h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Real-time queue tracking</h3>
+            <p>See who is being served and how many people are ahead of you, updated live.</p>
+          </article>
+
+          <article class="feature card reveal-scroll">
+            <span class="feature__icon icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 2v4m8-4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Online appointments</h3>
+            <p>Book with the right doctor in the right department without standing in line.</p>
+          </article>
+
+          <article class="feature card reveal-scroll">
+            <span class="feature__icon icon--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9Zm4.3 13a2 2 0 0 0 3.4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Smart notifications</h3>
+            <p>Patients are alerted when their turn is close or when their appointment changes.</p>
+          </article>
+
+          <article class="feature card reveal-scroll">
+            <span class="feature__icon icon--rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Emergency requests</h3>
+            <p>Urgent cases can be flagged so staff can respond and prioritise them quickly.</p>
+          </article>
+
+          <article class="feature card reveal-scroll">
+            <span class="feature__icon icon--amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M16 11a4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <h3>Doctor dashboards</h3>
+            <p>Doctors see their queue for the day and call the next patient with one click.</p>
+          </article>
+
+          <article class="feature card reveal-scroll">
+            <span class="feature__icon icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Secure by design</h3>
+            <p>Role-based access keeps patient data private. Each user sees only what they should.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALL TO ACTION ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal-scroll">
+          <div>
+            <h2>Ready to skip the waiting room?</h2>
+            <p>Create your free QueueCare account and book your first token today.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a href="./pages/register.html" class="btn btn--primary btn--lg">Get Started</a>
+            <a href="./pages/login.html" class="btn btn--ghost btn--lg">Login</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SYSTEM STATUS (Stage 1 connection test) ============
+         js/app.js looks for #status, #details and #auth-status and fills them in.
+         Keep these three ids exactly as they are. -->
+    <section class="section section--tight" id="system-status">
+      <div class="container">
+        <div class="status-card">
+          <div class="status-card__head">
+            <span class="status-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12a7 7 0 0 1 14 0M8.5 12a3.5 3.5 0 0 1 7 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <h2 class="status-card__title">System status</h2>
+              <p class="status-card__sub">Live check of the connection to the QueueCare database</p>
+            </div>
+          </div>
+
+          <p id="status" class="status-msg" role="status" aria-live="polite">Checking Supabase connection...</p>
+          <p id="details" class="status-details"></p>
+          <p id="auth-status" class="status-auth"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#top" class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand__name">Queue<span>Care</span></span>
+        </a>
+        <p>Smarter hospital queues for patients, doctors and administrators.</p>
+      </div>
+
+      <div class="footer__col">
+        <h3>Product</h3>
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#system-status">System status</a>
+      </div>
+
+      <div class="footer__col">
+        <h3>Account</h3>
+        <a href="./pages/login.html">Login</a>
+        <a href="./pages/register.html">Get Started</a>
+      </div>
+
+      <div class="footer__col">
+        <h3>In an emergency</h3>
+        <p>QueueCare is not an emergency service. If life is at risk, call your local emergency number immediately.</p>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; 2026 QueueCare. All rights reserved.</p>
+      <p>Built with HTML, CSS, JavaScript &amp; Supabase</p>
+    </div>
+  </footer>
+
+  <!-- Stage 1 connection test (unchanged). Runs after the page has loaded. -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

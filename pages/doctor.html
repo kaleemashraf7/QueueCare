@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Doctor dashboard | QueueCare</title>
+  <meta name="description" content="Your QueueCare doctor dashboard: today's queue, upcoming bookings and emergency requests.">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="robots" content="noindex">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Same design system as every other page (section 9 = Dashboard, section 10 = Doctor dashboard) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dash-body" data-page="doctor">
+
+  <!-- Icons used on this page. Each one is drawn once here and reused with <use href="#i-…">. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M13 6v2M13 11v2M13 16v2"/></symbol>
+      <symbol id="i-siren" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14v-3H5zM12 3v1M4.2 6.2l.7.7M19.8 6.2l-.7.7M2 12h1M21 12h1"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></symbol>
+      <symbol id="i-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 9 7-9 7zM19 5v14"/></symbol>
+      <symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Background glow (reused from the homepage hero) -->
+  <div class="dash-bg" aria-hidden="true">
+    <div class="hero__glow"></div>
+  </div>
+
+  <!-- 1. Shown first, while we check who is logged in -->
+  <div id="boot" class="dash-boot" role="status" aria-live="polite">
+    <span class="dash-boot__mark" aria-hidden="true"><svg><use href="#i-cross"/></svg></span>
+    <p id="boot-text">Checking your session…</p>
+  </div>
+
+  <!-- 2. Shown instead of the dashboard if the account can't use it -->
+  <div id="blocked" class="dash-blocked" hidden>
+    <div class="auth-card dash-blocked__card">
+      <div class="auth-done__icon auth-done__icon--warn" aria-hidden="true"><svg><use href="#i-alert"/></svg></div>
+      <h1 class="auth-done__title" id="blocked-title" tabindex="-1">This area is for doctors</h1>
+      <p class="auth-done__text" id="blocked-text">Your account doesn't have access to the doctor dashboard.</p>
+      <div class="auth-done__actions">
+        <a href="../index.html" class="btn btn--ghost btn--lg">Go to homepage</a>
+        <button type="button" class="btn btn--primary btn--lg" id="blocked-action">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. The dashboard itself (hidden until the session, role and doctor record are confirmed) -->
+  <div id="app" class="dash" hidden>
+
+    <!-- Sidebar (desktop and tablet) -->
+    <aside class="dash-side" aria-label="Main">
+      <a href="../index.html" class="brand dash-side__brand" aria-label="QueueCare home">
+        <span class="brand__mark" aria-hidden="true"><svg><use href="#i-cross"/></svg></span>
+        <span class="brand__name">Queue<span>Care</span></span>
+      </a>
+
+      <p class="dash-side__label">Doctor</p>
+      <nav class="dash-nav">
+        <a href="#overview" class="dash-nav__link" data-nav="overview"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>Overview</span></a>
+        <a href="#queue" class="dash-nav__link" data-nav="queue">
+          <svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Today's queue</span>
+          <span class="dash-count" data-waiting-count hidden>0</span>
+        </a>
+        <a href="#upcoming" class="dash-nav__link" data-nav="upcoming"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>Upcoming</span></a>
+        <a href="#requests" class="dash-nav__link" data-nav="requests">
+          <svg aria-hidden="true"><use href="#i-siren"/></svg><span>Emergency requests</span>
+          <span class="dash-count dash-count--amber" data-pending-count hidden>0</span>
+        </a>
+      </nav>
+
+      <div class="dash-user">
+        <span class="dash-avatar" data-initials aria-hidden="true">–</span>
+        <div class="dash-user__text">
+          <p class="dash-user__name" data-full-name>—</p>
+          <p class="dash-user__role" data-doctor-dept>Doctor</p>
+        </div>
+        <button type="button" class="dash-icon-btn" data-sign-out aria-label="Sign out" title="Sign out">
+          <svg aria-hidden="true"><use href="#i-logout"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <!-- Top bar -->
+      <header class="dash-top">
+        <a href="../index.html" class="brand dash-top__brand" aria-label="QueueCare home">
+          <span class="brand__mark" aria-hidden="true"><svg><use href="#i-cross"/></svg></span>
+          <span class="brand__name">Queue<span>Care</span></span>
+        </a>
+        <div class="dash-top__title">
+          <p class="dash-top__eyebrow" id="today-label">Today</p>
+          <h1 class="dash-top__heading" id="view-heading">Overview</h1>
+        </div>
+        <div class="dash-top__actions">
+          <button type="button" class="dash-icon-btn" id="refresh-btn" aria-label="Refresh" title="Refresh">
+            <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+          </button>
+          <button type="button" class="btn btn--ghost dash-top__signout" data-sign-out>
+            <svg aria-hidden="true"><use href="#i-logout"/></svg><span>Sign out</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="main">
+
+        <!-- Shown on every view when the doctor record has is_available = false -->
+        <div class="doc-banner" id="unavailable-banner" role="status" hidden>
+          <svg aria-hidden="true"><use href="#i-alert"/></svg>
+          <div>
+            <p class="doc-banner__title">You're marked as unavailable</p>
+            <p class="doc-banner__text">Queue actions are turned off, because the database only lets available doctors change the queue. Ask a manager to mark you available again.</p>
+          </div>
+        </div>
+
+        <!-- ============ Overview ============ -->
+        <section class="dash-view" id="view-overview" data-view="overview" aria-labelledby="welcome-title">
+          <div class="dash-welcome">
+            <div class="dash-welcome__text">
+              <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span id="greeting">Welcome</span></span>
+              <h2 class="dash-welcome__title" id="welcome-title" tabindex="-1">Hello, <span data-doctor-name>Doctor</span></h2>
+              <p class="dash-welcome__lead" id="doctor-summary">Loading your clinic details…</p>
+              <div class="badges doc-welcome__badges" id="doctor-badges"></div>
+            </div>
+            <div class="dash-welcome__actions">
+              <a href="#queue" class="btn btn--primary btn--lg">Open today's queue <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a href="#upcoming" class="btn btn--ghost btn--lg">Upcoming</a>
+            </div>
+          </div>
+
+          <div class="stats" id="stats" aria-label="Today's queue summary">
+            <article class="stat" data-stat="waiting">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>
+              <p class="stat__label">Waiting</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat stat--teal" data-stat="in_progress">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-stethoscope"/></svg></span>
+              <p class="stat__label">With you now</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat stat--green" data-stat="completed">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+              <p class="stat__label">Completed</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+            <article class="stat stat--amber" data-stat="missed">
+              <span class="stat__icon" aria-hidden="true"><svg><use href="#i-skip"/></svg></span>
+              <p class="stat__label">Skipped / no-show</p>
+              <p class="stat__value" data-value>–</p>
+            </article>
+          </div>
+
+          <div class="dash-grid">
+            <article class="panel">
+              <div class="panel__head">
+                <h3 class="panel__title">Now serving</h3>
+                <a href="#queue" class="panel__link">Full queue</a>
+              </div>
+              <div id="now-serving" class="panel__body"></div>
+            </article>
+            <article class="panel">
+              <div class="panel__head">
+                <h3 class="panel__title">Next up</h3>
+                <a href="#queue" class="panel__link">Full queue</a>
+              </div>
+              <div id="next-up" class="panel__body"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ Today's queue ============ -->
+        <section class="dash-view" id="view-queue" data-view="queue" aria-labelledby="queue-title" hidden>
+          <div class="view-head">
+            <div>
+              <h2 class="view-head__title" id="queue-title" tabindex="-1">Today's queue</h2>
+              <p class="view-head__lead">Emergency tokens first, then by token number. One patient can be with you at a time. This page refreshes every 30 seconds.</p>
+            </div>
+            <div class="doc-head-side">
+              <p class="updated" id="queue-updated" aria-live="polite"></p>
+              <div class="segmented" role="group" aria-label="Filter queue">
+                <button type="button" class="segmented__btn" data-filter="active" aria-pressed="true">Active</button>
+                <button type="button" class="segmented__btn" data-filter="done" aria-pressed="false">Done</button>
+                <button type="button" class="segmented__btn" data-filter="all" aria-pressed="false">All</button>
+              </div>
+            </div>
+          </div>
+          <div id="queue-list" class="list"></div>
+        </section>
+
+        <!-- ============ Upcoming ============ -->
+        <section class="dash-view" id="view-upcoming" data-view="upcoming" aria-labelledby="upcoming-title" hidden>
+          <div class="view-head">
+            <div>
+              <h2 class="view-head__title" id="upcoming-title" tabindex="-1">Upcoming bookings</h2>
+              <p class="view-head__lead">Patients booked with you for the next 6 days (Pakistan time). These are view-only until their day comes.</p>
+            </div>
+          </div>
+          <div id="upcoming-list" class="doc-days"></div>
+        </section>
+
+        <!-- ============ Emergency requests ============ -->
+        <section class="dash-view" id="view-requests" data-view="requests" aria-labelledby="requests-title" hidden>
+          <div class="view-head">
+            <div>
+              <h2 class="view-head__title" id="requests-title" tabindex="-1">Emergency requests</h2>
+              <p class="view-head__lead">Requests you've sent. A manager approves or rejects each one; approved tokens move to the front of your queue.</p>
+            </div>
+          </div>
+          <div id="request-list" class="list"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom tab bar (phones) -->
+    <nav class="dash-tabbar" aria-label="Main">
+      <a href="#overview" class="dash-tab" data-nav="overview"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>Home</span></a>
+      <a href="#queue" class="dash-tab" data-nav="queue">
+        <svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Queue</span>
+        <span class="dash-count dash-count--tab" data-waiting-count hidden>0</span>
+      </a>
+      <a href="#upcoming" class="dash-tab" data-nav="upcoming"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>Upcoming</span></a>
+      <a href="#requests" class="dash-tab" data-nav="requests">
+        <svg aria-hidden="true"><use href="#i-siren"/></svg><span>Requests</span>
+        <span class="dash-count dash-count--tab dash-count--amber" data-pending-count hidden>0</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- "Are you sure?" box for Skip and No-show -->
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog__inner">
+      <div class="dialog__icon dialog__icon--warn" aria-hidden="true"><svg><use href="#i-alert"/></svg></div>
+      <h2 class="dialog__title" id="confirm-title">Are you sure?</h2>
+      <p class="dialog__text" id="confirm-text">This can't be undone.</p>
+      <div class="dialog__actions">
+        <button type="submit" value="keep" class="btn btn--ghost">Go back</button>
+        <button type="submit" value="confirm" class="btn btn--danger" id="confirm-ok">Yes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Emergency request form -->
+  <dialog id="emergency-dialog" class="dialog dialog--form" aria-labelledby="emergency-title">
+    <form id="emergency-form" class="dialog__inner" novalidate>
+      <div class="dialog__icon" aria-hidden="true"><svg><use href="#i-siren"/></svg></div>
+      <h2 class="dialog__title" id="emergency-title">Request emergency priority</h2>
+      <p class="dialog__text" id="emergency-text">A manager will review this request.</p>
+
+      <div class="field doc-reason" id="reason-field">
+        <label class="field__label" for="reason-input">Reason for the manager</label>
+        <textarea class="field__input field__textarea" id="reason-input" name="reason" rows="4" maxlength="500"
+                  placeholder="For example: severe chest pain, needs to be seen before other patients."
+                  aria-describedby="reason-help reason-error" required></textarea>
+        <div class="doc-reason__foot">
+          <p class="hint-text" id="reason-help">Between 10 and 500 characters.</p>
+          <p class="doc-reason__count" id="reason-count" aria-live="polite">0 / 500</p>
+        </div>
+        <p class="field__error" id="reason-error" role="alert"></p>
+      </div>
+
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost" id="emergency-cancel">Cancel</button>
+        <button type="submit" class="btn btn--danger" id="emergency-submit">
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__label">Send request</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Small pop-up messages appear here -->
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript><p class="dash-noscript">QueueCare needs JavaScript turned on to show your dashboard.</p></noscript>
+
+  <!-- Dashboard logic -->
+  <script type="module" src="../js/doctor.js"></script>
+
+  <!-- Backup: if doctor.js can't load at all (for example no internet), say so instead of spinning forever -->
+  <script>
+    setTimeout(function () {
+      if (!window.__queuecareDoctorReady) {
+        var t = document.getElementById("boot-text");
+        if (t) t.textContent = "The dashboard couldn't load. Check your internet connection and refresh the page.";
+        document.getElementById("boot").classList.add("is-error");
+      }
+    }, 12000);
+  </script>
+</body>
+</html>
