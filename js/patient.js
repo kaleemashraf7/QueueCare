@@ -5,8 +5,10 @@
 // - It uses the shared Supabase client from supabaseClient.js (publishable key only).
 // - It checks the logged-in user with the Supabase server before showing anything.
 //   Logged out? It sends you to login.html. Not a patient? It shows a message instead.
-// - It only READS tables with select(). Every change goes through your existing
-//   database functions: book_appointment, cancel_appointment and mark_notification_read.
+// - It only READS data: tables with select(), plus the read-only
+//   get_patient_doctor_directory function for doctors' names. Every change goes through
+//   your existing database functions: book_appointment, cancel_appointment and
+//   mark_notification_read.
 //   Those functions and your RLS policies decide what is allowed, not this file.
 // - Every query is filtered to the logged-in user's own id. RLS enforces this too.
 // - Text from the database is shown with textContent (never innerHTML),
@@ -146,9 +148,25 @@ function departmentName(appointment) {
   return appointment.doctor?.department?.name ?? "Department unavailable";
 }
 
-// Patients can't read doctors' names (profiles RLS), so we show the doctor's token code.
-function doctorLabel(prefix) {
-  return prefix ? `Doctor ${prefix}` : "Doctor";
+// Adds "Dr." in front of a name, unless the name already starts with "Dr" or "Doctor".
+// Returns null when there's no usable name, so the caller can use a fallback.
+function formatDoctorName(fullName) {
+  const name = typeof fullName === "string" ? fullName.trim() : "";
+  if (!name) return null;
+  return /^(dr|doctor)(\.|\s)/i.test(name) ? name : `Dr. ${name}`;
+}
+
+// The doctor's name to show patients, e.g. "Dr. Saad Ahmed".
+// Patients can't read the profiles table (RLS), so names come from the
+// get_patient_doctor_directory function (stored in state.doctors), matched by doctor id.
+// If the name isn't there (directory not loaded yet, or the doctor is no longer
+// available), it falls back to the token code, e.g. "Doctor CAR2".
+function doctorLabel(doctorId, prefix) {
+  const doc = doctorId ? (state.doctors ?? []).find((d) => d.id === doctorId) : null;
+  const name = formatDoctorName(doc?.full_name);
+  if (name) return name;
+  const code = prefix ?? doc?.token_prefix;
+  return code ? `Doctor ${code}` : "Doctor";
 }
 
 function isUpcoming(appointment, today = todayISO()) {
@@ -372,13 +390,12 @@ async function loadNotifications() {
 }
 
 async function loadBookingOptions() {
+  // Doctors come from your get_patient_doctor_directory function. It returns only
+  // available doctors, with id, department_id, token_prefix, avg_consult_minutes
+  // and full_name, so patients never read the profiles table directly.
   const [departments, doctors] = await Promise.all([
     supabase.from("departments").select("id, name, description").order("name"),
-    supabase
-      .from("doctors")
-      .select("id, department_id, token_prefix, avg_consult_minutes")
-      .eq("is_available", true)
-      .order("token_prefix"),
+    supabase.rpc("get_patient_doctor_directory"),
   ]);
 
   const error = departments.error || doctors.error;
@@ -388,7 +405,15 @@ async function loadBookingOptions() {
   }
   state.errors.booking = null;
   state.departments = departments.data ?? [];
-  state.doctors = doctors.data ?? [];
+  state.doctors = Array.isArray(doctors.data) ? doctors.data : [];
+}
+
+// Redraws the parts of the dashboard that show doctors' names on appointments.
+// Called after the doctor directory loads, so names replace the "Doctor CAR2" fallback.
+function renderDoctorNames() {
+  renderNextAppointment();
+  renderAppointments();
+  renderQueue();
 }
 
 // Reloads appointments and notifications, then redraws.
@@ -533,7 +558,7 @@ function renderNextAppointment() {
   const info = el("div", "next-card__info");
   const when = next.appointment_date === today ? "Today" : formatDate(next.appointment_date);
   info.append(el("p", "next-card__title", departmentName(next)),
-    el("p", "next-card__meta", `${doctorLabel(next.doctor?.token_prefix)} · ${when}`));
+    el("p", "next-card__meta", `${doctorLabel(next.doctor_id, next.doctor?.token_prefix)} · ${when}`));
   const badges = el("div", "badges");
   badges.append(statusBadge(next.status));
   if (next.priority === "emergency") badges.append(priorityBadge());
@@ -632,7 +657,7 @@ function appointmentRow(a, index, today) {
   const info = el("div", "appt__info");
   info.append(el("h3", "appt__title", departmentName(a)));
   const meta = el("p", "appt__meta");
-  meta.append(icon("i-stethoscope"), document.createTextNode(doctorLabel(a.doctor?.token_prefix)),
+  meta.append(icon("i-stethoscope"), document.createTextNode(doctorLabel(a.doctor_id, a.doctor?.token_prefix)),
     el("span", "appt__sep", "·"),
     document.createTextNode(a.appointment_date === today ? "Today" : formatDate(a.appointment_date)));
   info.append(meta);
@@ -718,7 +743,7 @@ function queueCard(a) {
 
   const foot = el("div", "queue-ticket__foot");
   const doctor = el("span", "queue-ticket__meta");
-  doctor.append(icon("i-stethoscope"), document.createTextNode(doctorLabel(a.doctor?.token_prefix)));
+  doctor.append(icon("i-stethoscope"), document.createTextNode(doctorLabel(a.doctor_id, a.doctor?.token_prefix)));
   foot.append(doctor);
   if (a.called_at) {
     const called = el("span", "queue-ticket__meta");
@@ -894,6 +919,7 @@ function renderBooking() {
       renderBooking();
       await loadBookingOptions();
       renderBooking();
+      renderDoctorNames();
     }));
     return;
   }
@@ -965,7 +991,7 @@ function renderDoctors() {
       name: "doctor",
       value: doc.id,
       iconId: "i-stethoscope",
-      title: doctorLabel(doc.token_prefix),
+      title: doctorLabel(doc.id, doc.token_prefix),
       text: `About ${doc.avg_consult_minutes} min per patient`,
       checked: state.booking.doctorId === doc.id,
     }));
@@ -1018,7 +1044,7 @@ function updateBookingSummary() {
   }
   const dept = state.departments.find((d) => d.id === departmentId);
   const doc = state.doctors.find((d) => d.id === doctorId);
-  text.textContent = `${dept?.name ?? "Department"} · ${doctorLabel(doc?.token_prefix)} · ${formatDate(date, { weekday: "long", day: "numeric", month: "long" })}`;
+  text.textContent = `${dept?.name ?? "Department"} · ${doctorLabel(doc?.id, doc?.token_prefix)} · ${formatDate(date, { weekday: "long", day: "numeric", month: "long" })}`;
 
   if (existingActiveBooking()) {
     text.textContent += " (you already have an active booking with this doctor on this day)";
@@ -1059,6 +1085,7 @@ async function submitBooking(event) {
         await loadBookingOptions();
         state.booking.doctorId = null;
         renderBooking();
+        renderDoctorNames();
       }
       return;
     }
@@ -1083,7 +1110,7 @@ function showBookingSuccess(booked) {
 
   $("#success-token").textContent = booked?.token_label ?? tokenLabel(doc?.token_prefix, booked?.token_number ?? 0);
   $("#success-text").textContent =
-    `${dept?.name ?? "Your department"} · ${doctorLabel(doc?.token_prefix)} · ${formatDate(date, { weekday: "long", day: "numeric", month: "long" })}`;
+    `${dept?.name ?? "Your department"} · ${doctorLabel(doc?.id, doc?.token_prefix)} · ${formatDate(date, { weekday: "long", day: "numeric", month: "long" })}`;
 
   $("#book-form").hidden = true;
   $("#book-success").hidden = false;
@@ -1154,7 +1181,9 @@ function wireEvents() {
     btn.addEventListener("click", () => { state.filter = btn.dataset.filter; renderAppointments(); }));
 
   $("#refresh-btn").addEventListener("click", async () => {
-    await Promise.all([refresh(), state.errors.booking ? loadBookingOptions().then(renderBooking) : null]);
+    await Promise.all([refresh(), state.errors.booking
+      ? loadBookingOptions().then(() => { renderBooking(); renderDoctorNames(); })
+      : null]);
     toast("info", "Dashboard updated.");
   });
 
@@ -1211,7 +1240,7 @@ try {
 
     await Promise.all([
       refresh({ quiet: true }),
-      loadBookingOptions().then(renderBooking),
+      loadBookingOptions().then(() => { renderBooking(); renderDoctorNames(); }),
     ]);
   }
 } catch (err) {
